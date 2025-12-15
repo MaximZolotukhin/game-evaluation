@@ -1,7 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import mongoose from 'mongoose';
+import { getConnectionToken } from '@nestjs/mongoose';
+import { Connection, ConnectionStates } from 'mongoose';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
@@ -29,9 +30,20 @@ async function bootstrap(): Promise<void> {
   console.log(`Application is running on: ${await app.getUrl()}`);
   console.log(`Swagger documentation: ${await app.getUrl()}/api`);
 
-  console.log(
-    `MongoDB status: ${mongoose.connection.readyState === mongoose.ConnectionStates.connected ? 'connected' : 'connecting...'}`,
-  );
+  // Получаем connection через DI
+  const connection = app.get<Connection>(getConnectionToken());
+
+  // Проверяем статус подключения
+  const status = connection.readyState;
+  if (status === ConnectionStates.connected) {
+    // 1 = connected
+    console.log('✅ MongoDB подключена');
+    console.log(`   База данных: ${connection.db?.databaseName}`);
+  } else {
+    console.log(
+      `⚠️ MongoDB статус: ${status} (0=disconnected, 1=connected, 2=connecting)`,
+    );
+  }
 }
 
 bootstrap().catch((error) => {

@@ -7,28 +7,15 @@ import { GameEntriesModule } from './game-entries/game-entries.module';
 import { ConfigModule, ConfigService } from '@nestjs/config'; //TODO
 import { MongooseModule } from '@nestjs/mongoose'; //TODO
 import { GameEntriesController } from './game-entries/game-entries.controller';
+import { getMongoConfig } from './configs/mongo.config';
 
 @Module({
   imports: [
     // Тут начал подключать Mongoose
-    ConfigModule.forRoot({ isGlobal: true }), // Подключение process.env
+    ConfigModule.forRoot({ isGlobal: true }), // Подключение process.envы
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => {
-        const uri = configService.get<string>('MONGO_URI');
-        return {
-          uri,
-          connectionFactory: (connection) => {
-            connection.on('connected', () => {
-              console.log('✅ MongoDB подключена успешно!');
-            });
-            connection.on('error', (err) => {
-              console.error('❌ Ошибка подключения MongoDB:', err.message);
-            });
-            return connection;
-          },
-        };
-      },
+      useFactory: getMongoConfig,
       inject: [ConfigService],
     }),
     // Тут закончили подключать Mongoose
