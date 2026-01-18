@@ -4,15 +4,15 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './users/users.module';
 import { GameEntriesModule } from './game-entries/game-entries.module';
-import { ConfigModule, ConfigService } from '@nestjs/config'; //TODO
-import { MongooseModule } from '@nestjs/mongoose'; //TODO
+import { ConfigModule, ConfigService } from '@nestjs/config'; // Подключение БД
+import { MongooseModule } from '@nestjs/mongoose'; // Подключение БД
+import { getMongoConfig } from './configs/mongo.config'; // Подключение БД
 import { GameEntriesController } from './game-entries/game-entries.controller';
-import { getMongoConfig } from './configs/mongo.config';
 
 @Module({
   imports: [
     // Тут начал подключать Mongoose
-    ConfigModule.forRoot({ isGlobal: true }), // Подключение process.envы
+    ConfigModule.forRoot({ isGlobal: true, envFilePath: '../.env.prod' }), // Подключение process.env
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: getMongoConfig,

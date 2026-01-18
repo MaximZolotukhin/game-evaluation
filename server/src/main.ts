@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import { getConnectionToken } from '@nestjs/mongoose';
-import { Connection, ConnectionStates } from 'mongoose';
+import { getConnectionToken } from '@nestjs/mongoose'; // Для проверки статуса подключения к MongoDB
+import { Connection, ConnectionStates } from 'mongoose'; // Для проверки статуса подключения к MongoDB
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);

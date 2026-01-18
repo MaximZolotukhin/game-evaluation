@@ -2,14 +2,14 @@ import { ConfigService } from '@nestjs/config';
 import { MongooseModuleOptions } from '@nestjs/mongoose';
 
 // Интерфей для получания данных подключения к ДБ
-interface MongoConnectInfo {
+type MongoConnectInfo = {
   login: string;
   password: string;
   host: string;
   dbName: string;
   port: number;
   authSource: string;
-}
+};
 
 export const getMongoConfig = (
   configService: ConfigService,
@@ -21,13 +21,6 @@ export const getMongoConfig = (
 
   return {
     uri,
-    // connectTimeoutMS: 10000,
-    // socketTimeoutMS: 45000,
-    // serverSelectionTimeoutMS: 10000,
-    // retryWrites: true,
-    // retryReads: true,
-    // maxPoolSize: 10, // Максимальное количество соединений
-    // minPoolSize: 2,
   };
 };
 

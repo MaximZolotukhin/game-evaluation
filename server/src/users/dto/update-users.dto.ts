@@ -30,6 +30,7 @@ export class UpdateUserDto {
   })
   email?: string;
 
+  // TODO Проблема 3: password в UpdateUserDto — обычно пароль обновляется через отдельный эндпоинт (например, /users/:id/change-password), но если нужно обновлять через PATCH, можно оставить.
   @ApiProperty({
     description: 'Пароль пользователя',
     example: 'qwerty',
@@ -43,4 +44,18 @@ export class UpdateUserDto {
     required: false,
   })
   avatar?: string;
+
+  @ApiProperty({
+    description: 'Активность пользователя',
+    example: true,
+    required: false,
+  })
+  isActive?: boolean;
+
+  @ApiProperty({
+    description: 'Роль пользователя',
+    example: 'admin',
+    required: false,
+  })
+  role?: string;
 }

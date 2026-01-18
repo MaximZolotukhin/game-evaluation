@@ -7,8 +7,9 @@ export class UserModel {
   password: string;
   friends: string[]; // Массив ID друзей
   games?: string[]; // Массив ID игр пользователя
-  _createdAt?: Date;
-  _updatedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
   avatar?: string;
   isActive?: boolean;
+  role: string;
 }

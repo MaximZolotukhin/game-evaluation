@@ -24,4 +24,18 @@ export class CreateUserDto {
     required: false,
   })
   avatar?: string; // опционально при создании
+
+  @ApiProperty({
+    description: 'Активность пользователя',
+    example: true,
+    required: false,
+  })
+  isActive?: boolean;
+
+  @ApiProperty({
+    description: 'Роль пользователя',
+    example: 'admin',
+    required: false,
+  })
+  role: string;
 }

@@ -1,57 +1,79 @@
 import { Injectable } from '@nestjs/common';
+// Импортируем декоратор для внедрения модели
+import { InjectModel } from '@nestjs/mongoose';
+// Импортируем модель User
+import { User, UserDocument } from './users.schema';
+// Импортируем Model из Mongoose
+import { Model } from 'mongoose';
+import { UpdateUserDto } from './dto/update-users.dto';
+import { CreateUserDto } from './dto/create-users.dto';
 
 @Injectable()
 export class UserService {
-  private users = [
-    {
-      id: 1,
-      name: 'Алексей',
-      lastname: 'Иванов',
-      nickname: 'alex_ivanov',
-      email: 'alex@example.com',
-      friends: ['2', '3'],
-      games: ['game1', 'game2'],
-      createdAt: new Date('2024-01-15'),
-      updatedAt: new Date('2024-01-20'),
-      avatar: 'https://example.com/avatars/alex.jpg',
-      isActive: true,
-    },
-    {
-      id: 2,
-      name: 'Мария',
-      lastname: 'Петрова',
-      nickname: 'maria_p',
-      email: 'maria@example.com',
-      friends: ['1'],
-      games: ['game3'],
-      createdAt: new Date('2024-01-16'),
-      updatedAt: new Date('2024-01-18'),
-      avatar: 'https://example.com/avatars/maria.jpg',
-      isActive: true,
-    },
-    {
-      id: 3,
-      name: 'Дмитрий',
-      lastname: 'Сидоров',
-      nickname: 'dima_gamer',
-      email: 'dmitry@example.com',
-      friends: ['1'],
-      games: ['game1', 'game3', 'game4'],
-      createdAt: new Date('2024-01-17'),
-      updatedAt: new Date('2024-01-19'),
-      isActive: false, // без аватара и не активен
-    },
-  ];
-  private idCounter = 4; // счетчик для ID
+  // @InjectModel() - внедряет Mongoose модель в сервис
+  // User.name - имя модели ('User')
+  constructor(@InjectModel(User.name) private userModel: Model<UserDocument>) {}
 
-  // Получение всех пользователей
-  getAll() {
-    return this.users;
+  async getAll(): Promise<UserDocument[]> {
+    // .find() - находит все документы в коллекции
+    return this.userModel.find().exec();
   }
 
-  // Получение всех пользователей
-  getById(id: string) {
-    const user = this.users.find((user) => id === user.id.toString());
-    return user;
+  // Получение пользователя по ID
+  async getById(id: string) {
+    // .findById() - находит документ по _id
+    return this.userModel.findById(id).exec();
+  }
+
+  // Создание нового пользователя
+  async create(createUserDto: CreateUserDto) {
+    // .create() - создаёт новый документ в БД
+    const user = new this.userModel(createUserDto);
+    return user.save(); // .save() - сохраняет документ в БД
+  }
+
+  async updateById(id: string, updateUserDto: UpdateUserDto) {
+    // .findByIdAndUpdate() - находит документ по _id и обновляет его
+    // updateUserDto теперь имеет правильный тип UpdateUserDto вместо any
+    return this.userModel
+      .findByIdAndUpdate(id, updateUserDto, { new: true })
+      .exec();
+  }
+
+  async deleteById(id: string) {
+    // .findByIdAndDelete() - находит документ по _id и удаляет его
+    return this.userModel.findByIdAndDelete(id).exec();
+  }
+
+  // Получить пользователя с друзьями (populate загружает связанные документы)
+  async getByIdWithFriends(id: string) {
+    return this.userModel
+      .findById(id)
+      .populate('friends') // Загружает полные данные друзей вместо только ID
+      .exec();
+  }
+
+  // Добавить друга
+  async addFriend(userId: string, friendId: string) {
+    return this.userModel
+      .findByIdAndUpdate(
+        userId,
+        { $addToSet: { friends: friendId } }, // $addToSet - добавляет только если ещё нет
+        { new: true },
+      )
+      .exec();
+  }
+
+  // Удалить друга
+  async removeFriend(userId: string, friendId: string) {
+    return this.userModel
+      .findByIdAndUpdate(
+        userId,
+        { $pull: { friends: friendId } },
+        { new: true },
+      )
+      .exec();
   }
 }
+
+// TODO

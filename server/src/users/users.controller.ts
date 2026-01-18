@@ -28,8 +28,8 @@ export class UserController {
     summary: 'Получить всех пользователей',
     description: 'Получаем массив с пользователями',
   })
-  getAll() {
-    const users = this.userService.getAll();
+  async getAll() {
+    const users = await this.userService.getAll();
 
     return {
       message: 'Пользователи получены',
@@ -38,29 +38,30 @@ export class UserController {
     };
   }
 
-  @Get(':id')
-  @ApiOperation({
-    summary: 'Получить пользователя',
-    description: 'пользователя по Id',
-  })
-  getById(@Param('id') id: string) {
-    const user = this.userService.getById(id);
-    return {
-      message: 'Пользователь получен',
-      data: user,
-    };
-  }
-
   @Post('create')
   @ApiOperation({
     summary: 'Создание пользователя',
     description: 'Создает нового пользователя в системе',
   })
-  create(@Body() dto: CreateUserDto): {
-    message: string;
-    data: CreateUserDto;
-  } {
-    return { message: 'User создан', data: dto };
+  async create(
+    @Body() dto: CreateUserDto,
+  ): Promise<{ message: string; data: CreateUserDto }> {
+    // Создание пользователя
+    const user = await this.userService.create(dto);
+    return { message: 'User создан', data: user };
+  }
+
+  @Get(':id')
+  @ApiOperation({
+    summary: 'Получить пользователя',
+    description: 'пользователя по Id',
+  })
+  async getById(@Param('id') id: string) {
+    const user = await this.userService.getById(id);
+    return {
+      message: 'Пользователь получен',
+      data: user,
+    };
   }
 
   @Patch(':id')
