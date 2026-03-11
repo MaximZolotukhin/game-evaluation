@@ -35,6 +35,7 @@ export class UserService {
   async updateById(id: string, updateUserDto: UpdateUserDto) {
     // .findByIdAndUpdate() - находит документ по _id и обновляет его
     // updateUserDto теперь имеет правильный тип UpdateUserDto вместо any
+
     return this.userModel
       .findByIdAndUpdate(id, updateUserDto, { new: true })
       .exec();

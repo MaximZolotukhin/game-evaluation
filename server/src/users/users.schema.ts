@@ -40,13 +40,17 @@ export class User {
   // Аналогично для игр (если у вас есть модель Game)
   @Prop({
     type: [MongooseSchema.Types.ObjectId],
-    ref: 'Game', // Замените 'Game' на имя вашей модели игр
+    ref: 'GameEntries', // Замените 'Game' на имя вашей модели игр
     default: [],
   })
   games?: MongooseSchema.Types.ObjectId[];
 
-  @Prop({ required: false }) // required: false - опциональное поле
-  avatar?: string;
+  @Prop({
+    required: false,
+    trim: true,
+    default: '/uploads/avatars/default-avatar.jpg', // Путь к заглушке по умолчанию
+  })
+  avatar?: string; // Путь к файлу аватара
 
   @Prop({ default: true }) // default: true - значение по умолчанию
   isActive?: boolean;

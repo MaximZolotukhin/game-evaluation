@@ -1,108 +1,153 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Game Evaluation
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Приложение для оценки игр. Пользователь может дать оценку пройденным играм, добавить описание, скриншоты, технические характеристики и оценить игру по различным критериям.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🎮 Функционал
 
-## Description
+- **Users** — управление пользователями (регистрация, профиль)
+- **Auth** — вход/выход (JWT)
+- **Game Entries** — записи о пройденных играх (описание, оценки, скриншоты, ссылки)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 📋 Модель игры
 
-## Project setup
+- Имя игры
+- Жанр
+- Разработчик
+- Год выпуска
+- Издатель
+- DLC
+- Технические характеристики
+- Оценки: Графика, Сюжет, Геймплей, Саундтрек, Интерфейс, Управление, Оптимизация
+- Мнение игрока
 
+## 🚀 Быстрый старт
+
+### Требования
+
+- Docker и Docker Compose
+- Node.js 20+ (для локальной разработки)
+
+### Локальная разработка
+
+1. Клонируй репозиторий:
 ```bash
-$ npm install
+git clone <repository-url>
+cd game-evaluation
 ```
 
-## Compile and run the project
-
+2. Запусти MongoDB:
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+docker compose up -d mongo
 ```
 
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+3. Создай `.env` файл в папке `server/`:
+```env
+MONGO_URI=mongodb://логин:пароль@localhost:27017/имя_базы?authSource=admin
+PORT=3007
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+4. Установи зависимости и запусти сервер:
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+cd server
+npm install
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+5. Открой Swagger документацию:
+```
+http://localhost:3007/api
+```
 
-## Resources
+### Production (Docker)
 
-Check out a few resources that may come in handy when working with NestJS:
+1. Создай `.env.prod` файл в корне проекта:
+```env
+MONGO_USERNAME=root
+MONGO_PASSWORD=свой пароль!
+MONGO_PASSWORD_ENCODED=пароль если есть спецсимволы
+MONGO_DATABASE=свое имя базы
+PORT=3000
+NODE_ENV=production
+REACT_APP_API_URL=http://server:3000/api
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+2. Запусти все сервисы:
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
 
-## Support
+3. Открой приложение:
+```
+http://localhost
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 📁 Структура проекта
 
-## Stay in touch
+```
+game-evaluation/
+├── client/          # Frontend (React)
+├── server/          # Backend (NestJS)
+├── docker-compose.yml           # Локальная разработка
+├── docker-compose.prod.yml      # Production
+└── .env.prod        # Переменные окружения (не коммитить!)
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 🛠 Технологии
 
-## License
+- **Backend**: NestJS, TypeScript, MongoDB, Mongoose
+- **Frontend**: React
+- **Database**: MongoDB 8
+- **Containerization**: Docker, Docker Compose
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📝 API Документация
 
-Приложение для оценки игр.
+После запуска сервера, Swagger документация доступна по адресу:
+```
+http://localhost:3007/api
+```
 
-Пользователь сможет дать оценку пройденым играм, добавить скриншоты, описание, технические характеристики, ссылку на игру и оценить игру по следющим критериям:
-Графика, сюжет, геймплей, саундтрек, интерфейс, управление, оптимизация.
+## 🔒 Безопасность
 
-модули (на старте):
-users — управление пользователями (регистрация, профиль и т.д.)
-auth — вход/выход (JWT, сессии — позже)
-game-entries — записи о пройденных играх (описание, оценки, скриншоты, ссылки)
+⚠️ **Важно**: Не коммитьте файлы с секретами:
+- `.env`
+- `.env.prod`
+- `.env.local`
+
+Используйте `.env.example` как шаблон.
+
+## 📄 Лицензия
+
+MIT
+```
+
+### Также создай `.env.example`:
+
+```env:.env.example
+# MongoDB
+MONGO_USERNAME=root
+MONGO_PASSWORD=your_password_here
+MONGO_PASSWORD_ENCODED=your_url_encoded_password_here
+MONGO_DATABASE=game-evaluation-db
+
+# Server
+PORT=3000
+NODE_ENV=production
+
+# Client
+REACT_APP_API_URL=http://server:3000/api
+```
+
+Эти файлы помогут другим разработчикам быстро разобраться в проекте.
+
+
+Подумать над реализацией - Entity (user.entity.ts)
+Представление данных для клиента
+Без чувствительных данных (пароль, токены)
+Может содержать преобразованные/вычисляемые поля
+Используется в Response DTO
+
+Когда использовать Entity
+В Response DTO — для ответов API
+Для преобразования данных — например, _id → id
+Для исключения чувствительных данных — пароли, токены
+Для вычисляемых полей — например, fullName = name + lastname

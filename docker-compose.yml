@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: mongoGame777+!
+      MONGO_INITDB_DATABASE: game-evaluation-db
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

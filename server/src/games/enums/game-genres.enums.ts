@@ -1,0 +1,18 @@
+export enum GameGenres {
+  ACTION = 'Action',
+  ADVENTURE = 'Adventure',
+  RPG = 'RPG',
+  STRATEGY = 'Strategy',
+  SIMULATION = 'Simulation',
+  SPORTS = 'Sports',
+  RACING = 'Racing',
+  FIGHTING = 'Fighting',
+  SHOOTER = 'Shooter',
+  HORROR = 'Horror',
+  PUZZLE = 'Puzzle',
+  INDIE = 'Indie',
+  PLATFORMER = 'Platformer',
+  MMO = 'MMO',
+  MOBA = 'MOBA',
+  BATTLE_ROYALE = 'Battle Royale',
+}

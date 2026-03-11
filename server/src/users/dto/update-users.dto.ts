@@ -42,6 +42,7 @@ export class UpdateUserDto {
     description: 'Ссылка на аватра',
     example: 'url (опционально)',
     required: false,
+    type: String,
   })
   avatar?: string;
 
